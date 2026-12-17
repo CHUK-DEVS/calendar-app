@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar</title>
+  <meta name="description" content="A simple calendar with events that runs in your browser.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="cal" aria-labelledby="month-title">
+      <header class="cal-head">
+        <h1 id="month-title" aria-live="polite"></h1>
+        <div class="nav">
+          <button type="button" id="prev" aria-label="Previous month">‹</button>
+          <button type="button" id="today" class="text">Today</button>
+          <button type="button" id="next" aria-label="Next month">›</button>
+        </div>
+      </header>
+      <div class="weekdays" aria-hidden="true"></div>
+      <div id="grid" class="grid" role="grid" aria-labelledby="month-title"></div>
+    </section>
+
+    <section class="day" aria-labelledby="day-title">
+      <h2 id="day-title"></h2>
+      <ul id="events" class="events"></ul>
+      <p id="none" class="none">Nothing planned.</p>
+
+      <form id="form" class="add" novalidate>
+        <div class="field grow">
+          <label for="title">Add an event</label>
+          <input id="title" type="text" maxlength="60" placeholder="Dentist, birthday, deadline…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="at">Time <span class="hint">(optional)</span></label>
+          <input id="at" type="time">
+        </div>
+        <button type="submit" class="primary">Add</button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
